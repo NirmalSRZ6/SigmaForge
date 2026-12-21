@@ -1,0 +1,28 @@
+{
+  "name": "sigmaforge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "lint": "biome lint src tests",
+    "test": "node --import tsx --test tests/*.test.mjs tests/*.test.tsx",
+    "test:e2e": "node tests/browser.cjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.577.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "@biomejs/biome": "^2.6.11",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.16"
+  }
+}
