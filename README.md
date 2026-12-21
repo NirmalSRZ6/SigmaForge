@@ -2,7 +2,13 @@
 
 **Detection Engineering and Security Rule Testing Platform · v1.0.0**
 
-Use the local lab to turn a supported idea into Sigma YAML, inspect its structure with pySigma, run it on independently labeled synthetic events and examine false positives and misses. The 17 bundled examples are experimental teaching rules. Validation is a structural check. Production effectiveness requires separate evaluation.
+[![Launch live demo](docs/live-demo.svg)](https://sigmaforge.onrender.com/)
+
+**[Try SigmaForge in your browser](https://sigmaforge.onrender.com/)** without installing anything. Open Rule Library, search for Suspicious PowerShell execution, choose Test rule and generate ten Suspicious PowerShell events. Open the lab and run the test.
+
+Use only fictional inputs. The demo processes your rules and events on Render. Tabs sharing the same session cookie share a workspace. Download your results before leaving. A restart or 30 minutes of inactivity resets the workspace. The [free service](https://render.com/docs/free) can sleep after 15 minutes without traffic, so the first visit may take about a minute. For persistent history, use the local installation.
+
+Use the lab to turn a supported idea into Sigma YAML, inspect its structure with pySigma, run it on independently labeled synthetic events and examine false positives and misses. The 17 bundled examples are experimental teaching rules. Validation is a structural check. Production effectiveness requires separate evaluation.
 
 [Watch the demo](docs/media/demo.mp4) | [First investigation](docs/USER_GUIDE.md) | [Release notes](CHANGELOG.md) | [Sample report](reports/SigmaForge-verified.pdf)
 
@@ -36,7 +42,7 @@ flowchart LR
   DB --> Export[CSV JSON and PDF snapshots]
 ```
 
-Read the [beginner guide](docs/USER_GUIDE.md), [testing notes](docs/TESTING.md), [security scope](SECURITY.md) and [final audit](docs/FINAL_AUDIT.md). This is a local study tool. Use synthetic data only.
+Read the [beginner guide](docs/USER_GUIDE.md), [testing notes](docs/TESTING.md), [security scope](SECURITY.md) and [final audit](docs/FINAL_AUDIT.md). This is a study tool. Use synthetic data only.
 
 ## First experiment
 

@@ -53,3 +53,9 @@ The [baseline](BASELINE.md) differed across workloads. At 1,000 events PowerShel
 ## Scope
 
 See [the final audit](FINAL_AUDIT.md) for dependency warnings and verification gaps. To reproduce static checks, use a separate tooling environment with Bandit, pip-audit and Ruff. Run `bandit -r backend/app scripts`, `ruff check --isolated --select E4,E7,E9,F,I,B backend scripts`, `pip-audit --path .venv/Lib/site-packages` on Windows and `npm --prefix frontend audit`. Advisory checks require network access. Report unique advisory IDs and assess reachability separately.
+
+## Hosted demo verification
+
+The separate Render entry point uses the root Dockerfile with VITE_DEMO=1, one Uvicorn worker and the public Render hostname. Deploy manually from main after CI passes. The health endpoint is /api/v1/health. The local app and Compose keep their development settings.
+
+The updated backend suite passed 87 cases, including cookie isolation, workspace expiry, origin checks and rate budgeting. Five frontend tests passed. The live Edge workflow on https://sigmaforge.onrender.com/ used a new browser context, synthetic fixtures and the same UI steps as the local browser test. It checked ten pages at five widths, validated imports and downloaded reports. The ten-event exercise produced three true positives, one false positive, six true negatives and no misses. No load or uptime guarantees are implied.
