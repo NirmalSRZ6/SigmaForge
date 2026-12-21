@@ -1,3 +1,9 @@
+# Hosted demo
+
+The root Dockerfile serves a separate single-process application with a bundled UI. Only synthetic data belongs here. Render terminates HTTPS. A random, host-only Secure, HttpOnly, SameSite=Strict cookie identifies each temporary SQLite workspace. Tabs sharing the cookie share data. Anyone holding that cookie can access the session. There are no accounts or confidential storage guarantees.
+
+The process checks the host and write origin, limits changes to 45 per minute per session, and caps workspace creation, concurrency and total request volume. A workspace reaching 12 MiB stops accepting new writes except deletions. The server discards idle sessions on the next non-asset request after 30 minutes. A restart loses access to every session. Use a single worker, no persistent disk and no real credentials or logs. This is a teaching service with shared capacity. The DiskCache advisory below also applies to its dependencies.
+
 # Security policy and local threat model
 
 SigmaForge 1.0.0 is a single-user synthetic detection laboratory. It is intended for a trusted local machine. Never ingest real authentication logs, personal records, secrets, production events or material from a live incident.

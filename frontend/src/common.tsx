@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-export const base = "http://127.0.0.1:8000/api/v1";
+export const demo = import.meta.env?.VITE_DEMO === "1";
+export const base = demo ? "/api/v1" : "http://127.0.0.1:8000/api/v1";
 export async function api<T>(
   path: string,
   body?: unknown,
@@ -12,7 +13,10 @@ export async function api<T>(
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(30000),
   });
-  if (!response.ok) throw Error((await response.json()).error?.message || "Request failed");
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null);
+    throw Error(problem?.error?.message || "Request failed. Please refresh and try again.");
+  }
   return response.status === 204 ? (undefined as T) : response.json();
 }
 export function download(data: string, name: string) {

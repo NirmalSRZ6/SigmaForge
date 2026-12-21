@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { Activity, Box, Database, RefreshCw, Server, type LucideIcon } from "lucide-react";
 
-const api = "http://127.0.0.1:8000/api/v1/health";
+import { base } from "./common";
+const api = `${base}/health`;
 type Result = { status: "healthy" | "degraded" | "offline"; version?: string };
 
 async function check(): Promise<Result> {
@@ -107,7 +108,7 @@ export default function Health() {
               : online
                 ? "Database check failed"
                 : result
-                  ? "Cannot reach the local API"
+                  ? "Cannot reach the API"
                   : "Checking services"}
           </span>
           {time && <small>Last checked {time}</small>}

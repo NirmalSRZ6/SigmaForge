@@ -25,7 +25,7 @@ class Experiment(BaseModel):
 
 
 def store(request):
-    return connect(request.app.state.database)
+    return connect(request.state.database)
 
 
 def value_or_error(fn, *args):

@@ -102,7 +102,7 @@ def validate(body: Content):
 
 @router.get("/rules")
 def listing(request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         return [
             unpack(row)
             for row in db.execute("SELECT * FROM rules ORDER BY modified DESC")
@@ -111,32 +111,32 @@ def listing(request: Request):
 
 @router.post("/rules", status_code=201)
 def create(body: Content, request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         return save_rule(db, body.yaml)
 
 
 @router.get("/rules/{uid}")
 def detail(uid: str, request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         return get_rule(db, uid)
 
 
 @router.put("/rules/{uid}")
 def update(uid: str, body: Content, request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         return save_rule(db, body.yaml, uid)
 
 
 @router.delete("/rules/{uid}", status_code=204)
 def delete(uid: str, request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         get_rule(db, uid)
         db.execute("DELETE FROM rules WHERE id=?", (uid,))
 
 
 @router.post("/rules/{uid}/duplicate", status_code=201)
 def duplicate(uid: str, request: Request):
-    with connect(request.app.state.database) as db:
+    with connect(request.state.database) as db:
         docs = read(get_rule(db, uid)["yaml"])
         for doc in docs:
             doc["id"] = str(uuid4())

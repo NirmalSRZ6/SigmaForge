@@ -18,7 +18,7 @@ import {
   Sigma,
   X,
 } from "lucide-react";
-import { api, Context, type Catalog, type Rule, type Draft } from "./common";
+import { api, demo, Context, type Catalog, type Rule, type Draft } from "./common";
 import { Logs, Lab, History } from "./Lab";
 import type { Data, Result } from "./common";
 import { Editor, Library } from "./Rules";
@@ -74,7 +74,7 @@ function App() {
       await task();
       notify(success);
     } catch (e) {
-      notify(`Error · ${e instanceof Error ? e.message : "Check the local API"}`);
+      notify(`Error · ${e instanceof Error ? e.message : "Check the API"}`);
     } finally {
       loading((n) => n - 1);
     }
@@ -151,9 +151,9 @@ function App() {
               </a>
             ))}
           </nav>
-          <a className="docs" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">
+          <a className="docs" href={demo ? "https://github.com/NirmalSRZ6/SigmaForge" : "http://127.0.0.1:8000/docs"} target="_blank" rel="noreferrer">
             <FileCode2 size={18} />
-            API documentation
+            {demo ? "Source on GitHub" : "API documentation"}
             <ExternalLink size={14} />
           </a>
         </aside>
@@ -172,10 +172,16 @@ function App() {
             {page}
             <small>
               <Monitor size={15} />
-              Local environment
+              {demo ? "Live demo" : "Local environment"}
             </small>
           </div>
           <div className="content" aria-busy={busy}>
+            {demo && (
+              <div className="demo-note">
+                <strong>Live demo</strong> Use synthetic data only. This server workspace resets
+                after 30 minutes of inactivity or a restart. Download results to keep them.
+              </div>
+            )}
             {busy && <div role="progressbar" aria-label="Working" className="loading" />}
             {message && (
               <button

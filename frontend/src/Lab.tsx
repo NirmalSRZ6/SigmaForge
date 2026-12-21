@@ -175,7 +175,7 @@ function Importer({ accept }: { accept: (v: Data) => void }) {
             void run(async () => {
               if (file.size > 1048576) throw Error("File exceeds 1 MiB");
               if (
-                !confirm("Confirm this file contains synthetic records only. A copy is stored locally.")
+                !confirm("Confirm this file contains synthetic records only. A copy is stored in this workspace.")
               )
                 return;
               accept(await api<Data>("/datasets/import", { text: await file.text() }));
@@ -453,7 +453,7 @@ export function Lab() {
             <Importer accept={(v) => choose(v.id)} />
           </div>
           <p>
-            Use synthetic records only. Each run saves the rule, events and results to local history.
+            Use synthetic records only. Each run saves the rule, events and results to workspace history.
           </p>
           <button
             type="button"

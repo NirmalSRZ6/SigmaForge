@@ -14,7 +14,7 @@ In the ten-event PowerShell exercise, four events match the rule. Three carry su
 
 [Desktop overview](docs/media/overview.png) | [Mobile overview](docs/media/mobile.png)
 
-**Local use only.** Keep both services on loopback. Review the [open dependency advisory](SECURITY.md) before installation.
+**Local installation.** Keep both development services on loopback. Review the [open dependency advisory](SECURITY.md) before installation.
 
 ## Problem and objective
 

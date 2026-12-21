@@ -37,9 +37,10 @@ async def lifespan(app: FastAPI):
     log("shutdown")
 
 
-def create_app(database: Path | None = None) -> FastAPI:
+def create_app(database: Path | None = None, *, demo_host: str | None = None) -> FastAPI:
     app = FastAPI(
-        title="SigmaForge", version="1.0.0", lifespan=lifespan, redoc_url=None
+        title="SigmaForge", version="1.0.0", lifespan=lifespan, redoc_url=None,
+        openapi_url=None if demo_host else "/openapi.json"
     )
     app.state.database = (
         database or ROOT / os.getenv("SIGMAFORGE_DB", "data/sigmaforge.sqlite3")
@@ -70,19 +71,23 @@ def create_app(database: Path | None = None) -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+        allow_origins=[] if demo_host else ["http://127.0.0.1:5173", "http://localhost:5173"],
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Content-Type"],
     )
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[demo_host] if demo_host else ["127.0.0.1", "localhost"])
 
     async def dispatch(request: Request, call_next):
         def reject(status, message):
             return JSONResponse({"error": {"code": status, "message": message}}, status)
 
+        if not demo_host:
+            request.state.database = app.state.database
         if request.method in ("POST", "PUT", "DELETE"):
             origin = request.headers.get("origin")
-            if origin is not None and origin not in (
+            if demo_host and origin != f"https://{demo_host}":
+                return reject(403, "Origin denied.")
+            if not demo_host and origin is not None and origin not in (
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "http://127.0.0.1:8000",

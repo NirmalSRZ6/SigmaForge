@@ -56,7 +56,7 @@ export function Overview() {
           <h1>
             Sigma<span>Forge</span>
           </h1>
-          <p>Build Sigma rules, test synthetic events and review detection quality on this device.</p>
+          <p>Build Sigma rules, test synthetic events and review detection quality.</p>
           <button type="button" className="primary" onClick={() => go("Rule Builder")}>
             Build a rule <ArrowRight size={15} />
           </button>
@@ -244,10 +244,9 @@ export function Settings() {
   return (
     <div className="stack">
       <div className="panel stack">
-        <h2>SigmaForge · Local development</h2>
+        <h2>SigmaForge · Workspace settings</h2>
         <p>
-          Preferences stay in this browser. Rules, synthetic datasets and test snapshots are stored in
-          local SQLite.
+          Preferences stay in this browser. Rules, synthetic datasets and test snapshots are stored in SQLite.
         </p>
         <div className="pair">
           <Select

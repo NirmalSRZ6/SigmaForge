@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sigmaforge
+    runtime: docker
+    plan: free
+    region: singapore
+    repo: https://github.com/NirmalSRZ6/SigmaForge
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health

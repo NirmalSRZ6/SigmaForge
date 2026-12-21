@@ -402,3 +402,14 @@ h1 {
     font-size: 12px;
   }
 }
+
+.demo-note {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border-left: 3px solid #53d5eb;
+  background: #102432;
+  color: #d3e4ee;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.demo-note strong { color: #6cdeef; margin-right: .5rem; }
